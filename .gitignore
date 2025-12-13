@@ -1,0 +1,191 @@
+# ============================================
+# Node / JavaScript / TypeScript
+# ============================================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Builds
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+bun.lockb
+
+# ============================================
+# Environment
+# ============================================
+
+.env
+.env.*
+!.env.example
+!.env.sample
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ============================================
+# Logs & Temporary
+# ============================================
+
+logs/
+*.log
+*.tmp
+*.temp
+*.pid
+*.seed
+*.cache
+*.bak
+*.swp
+*.swx
+*.old
+
+# ============================================
+# IDEs / Editors
+# ============================================
+
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# JetBrains
+.idea/
+*.iml
+
+# Others
+*.code-workspace
+
+# ============================================
+# OS Files
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+ehthumbs.db
+Thumbs.db
+
+# Linux
+*~
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# ============================================
+# Testing
+# ============================================
+
+coverage/
+.nyc_output/
+jest-cache/
+jest-html-reporters-*.html
+
+# ============================================
+# TypeScript
+# ============================================
+
+*.tsbuildinfo
+
+# ============================================
+# Frontend / Web
+# ============================================
+
+# Vite
+.vite/
+vite.config.timestamp-*
+
+# React
+.eslintcache
+
+# Nuxt
+.nuxt/
+.nitro/
+.output/
+
+# SvelteKit
+.svelte-kit/
+
+# Angular
+.angular/
+
+# Storybook
+storybook-static/
+out-storybook/
+
+# ============================================
+# Tools & Frameworks
+# ============================================
+
+# Prisma
+prisma/migrations/*-dev/
+prisma/*.db
+prisma/*.db-journal
+
+# Turbo / Nx
+.turbo/
+.nx/
+
+# Docker
+docker-data/
+.docker/
+
+# PM2
+.pids/
+*.pid
+*.seed
+
+# ESLint / Prettier
+.eslintcache
+.prettiercache
+
+# Babel / SWC
+.cache/
+.swc/
+
+# Webpack / Rollup
+webpack-stats.json
+.cache-loader/
+
+# Cypress / Playwright
+cypress/videos/
+cypress/screenshots/
+playwright-report/
+test-results/
+
+# ============================================
+# Misc & Optional
+# ============================================
+
+*.local
+*.orig
+*.patch
+sessionstore.json
+*.asar
+*.pem
+*.key
+*.crt
+*.ssh
+*.tgz
+
+# Ignore backups
+*~ 
+*.bak
+*.backup
