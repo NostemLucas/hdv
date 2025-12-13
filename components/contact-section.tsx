@@ -73,7 +73,7 @@ export default function ContactSection() {
   }
 
   return (
-    <section ref={sectionRef} id="contacto" className="relative min-h-screen flex items-center overflow-hidden py-20">
+    <section ref={sectionRef} id="contacto" className="relative min-h-screen flex items-center overflow-hidden py-16 md:py-20 lg:py-24">
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0f2847] to-[#0a1628]" />
 
       <div className="absolute inset-0 opacity-10">
@@ -104,13 +104,13 @@ export default function ContactSection() {
           >
             <div>
               <span className="inline-block text-cyan-400 text-sm font-semibold tracking-wider uppercase px-4 py-2 bg-cyan-500/10 rounded-full border border-cyan-500/20">
-                Comunicación
+                Contacto
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-6 text-white">
-                Establece <span className="text-orange-500">Conexión</span>
+                Hablemos de tu <span className="text-orange-500">Proyecto</span>
               </h2>
               <p className="text-gray-400 mt-4 text-sm md:text-base">
-                ¿Listo para iniciar tu misión? Contáctanos y comencemos a construir el futuro de tu negocio juntos.
+                ¿Tienes un proyecto en mente? Contáctanos para una consultoría inicial sin compromiso.
               </p>
             </div>
 
@@ -169,7 +169,7 @@ export default function ContactSection() {
                 </div>
               )}
 
-              <h3 className="text-xl font-semibold text-white mb-6">Envía tu Mensaje</h3>
+              <h3 className="text-xl font-semibold text-white mb-6">Solicita una Consulta</h3>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="relative">

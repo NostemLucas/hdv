@@ -75,7 +75,7 @@ export default function TechnologiesSection() {
     <section
       ref={sectionRef}
       id="tecnologias"
-      className="relative min-h-screen flex items-center overflow-hidden py-20 md:py-24"
+      className="relative min-h-screen flex items-center overflow-hidden py-16 md:py-20 lg:py-24"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0f2847] to-[#0a1628]">
         <div className="absolute inset-0 opacity-10">
@@ -105,27 +105,27 @@ export default function TechnologiesSection() {
       </div>
 
       <div className="container mx-auto px-6 md:px-8 lg:px-12 relative z-10 max-w-7xl">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-center">
           <div
-            className={`space-y-6 transition-all duration-1000 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}
+            className={`lg:col-span-2 space-y-5 transition-all duration-1000 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}
           >
             <div>
               <span className="inline-flex items-center gap-2 text-cyan-400 text-xs font-semibold tracking-wider uppercase px-3 py-1.5 bg-cyan-500/10 rounded-full border border-cyan-500/30 mb-3">
                 <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse" />
-                Nuestro Arsenal
+                Stack Tecnológico
               </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 leading-tight">
-                Stack{" "}
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 leading-tight">
+                Tecnologías{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-cyan-500 to-cyan-600">
-                  Tecnológico
+                  Modernas
                 </span>
               </h2>
-              <p className="text-gray-400 text-sm md:text-base lg:text-lg max-w-md">
-                Dominamos las tecnologías más demandadas para construir soluciones escalables y robustas
+              <p className="text-gray-400 text-sm md:text-base max-w-md">
+                Frameworks y herramientas profesionales para desarrollo full-stack de alto nivel
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 md:gap-4">
+            <div className="grid grid-cols-2 gap-2.5 md:gap-3">
               {stats.map((stat, i) => (
                 <div
                   key={i}
@@ -159,7 +159,7 @@ export default function TechnologiesSection() {
           </div>
 
           <div
-            className={`relative transition-all duration-1000 delay-200 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}`}
+            className={`lg:col-span-3 relative transition-all duration-1000 delay-200 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}`}
           >
             <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-orange-500/5 rounded-2xl blur-2xl" />
 

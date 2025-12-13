@@ -8,32 +8,32 @@ const services = [
   {
     icon: Code,
     title: "Desarrollo de Software",
-    description: "Creamos soluciones a medida con las últimas tecnologías para impulsar tu negocio al siguiente nivel.",
+    description: "Aplicaciones web y móviles a medida utilizando arquitecturas modernas, clean code y metodologías ágiles.",
   },
   {
     icon: Shield,
-    title: "Seguridad Digital",
-    description: "Protegemos tus sistemas con las mejores prácticas de ciberseguridad y auditorías constantes.",
+    title: "Seguridad y Calidad",
+    description: "Implementación de mejores prácticas, code review, testing automatizado y auditorías de seguridad.",
   },
   {
     icon: Cog,
-    title: "Mantenimiento",
-    description: "Mantenemos tus sistemas funcionando de manera óptima con soporte continuo y actualizaciones.",
+    title: "Mantenimiento y Soporte",
+    description: "Soporte técnico continuo, actualizaciones de seguridad y optimización del rendimiento de aplicaciones.",
   },
   {
     icon: Database,
-    title: "Gestión de Datos",
-    description: "Administramos y optimizamos tus bases de datos para máximo rendimiento y disponibilidad.",
+    title: "Arquitectura de Datos",
+    description: "Diseño e implementación de bases de datos escalables, optimización de queries y migración de datos.",
   },
   {
     icon: Cpu,
-    title: "Automatización",
-    description: "Automatizamos procesos repetitivos para aumentar la eficiencia de tu organización.",
+    title: "DevOps y CI/CD",
+    description: "Automatización de despliegues, integración continua, monitoreo y gestión de infraestructura como código.",
   },
   {
     icon: Cloud,
-    title: "Soluciones Cloud",
-    description: "Migramos y gestionamos tu infraestructura en la nube con las mejores plataformas.",
+    title: "Infraestructura Cloud",
+    description: "Arquitectura y migración a cloud (AWS, Azure, GCP), contenedorización y orquestación con Kubernetes.",
   },
 ]
 
@@ -41,7 +41,7 @@ export default function ServicesSection() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
   return (
-    <section id="servicios" className="relative min-h-screen flex items-center overflow-hidden py-20">
+    <section id="servicios" className="relative min-h-screen flex items-center overflow-hidden py-16 md:py-20 lg:py-24">
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0f2847] to-[#0a1628]" />
 
       <div className="absolute inset-0 opacity-10">
@@ -62,43 +62,43 @@ export default function ServicesSection() {
 
       <div className="container mx-auto px-6 md:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="inline-block text-cyan-400 text-sm font-semibold tracking-wider uppercase px-4 py-2 bg-cyan-500/10 rounded-full border border-cyan-500/20">
-            Arsenal de la Nave
+        <div className="text-center mb-12 md:mb-14">
+          <span className="inline-block text-cyan-400 text-xs md:text-sm font-semibold tracking-wider uppercase px-4 py-2 bg-cyan-500/10 rounded-full border border-cyan-500/20">
+            Servicios
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-6 text-white">
-            Nuestros <span className="text-orange-500">Servicios</span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-5 text-white">
+            Soluciones <span className="text-orange-500">Tecnológicas</span>
           </h2>
-          <p className="text-gray-400 mt-4 max-w-2xl mx-auto text-sm md:text-base">
-            Equipados con las herramientas más avanzadas para llevar tu proyecto al éxito
+          <p className="text-gray-400 mt-3 max-w-2xl mx-auto text-sm md:text-base">
+            Servicios de desarrollo y consultoría especializados en tecnologías modernas
           </p>
         </div>
 
         {/* Services Grid */}
         <div className="relative max-w-6xl mx-auto">
-          {/* Central orbital element */}
-          <div className="hidden lg:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-gradient-to-br from-[#0f2847] to-[#0a1628] rounded-full border-2 border-cyan-500/30 items-center justify-center z-20 group cursor-pointer hover:border-cyan-400/50 transition-colors">
+          {/* Central orbital element - Reduced size */}
+          <div className="hidden lg:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-gradient-to-br from-[#0f2847] to-[#0a1628] rounded-full border-2 border-cyan-500/30 items-center justify-center z-20 group cursor-pointer hover:border-cyan-400/50 transition-colors">
             <div
               className="absolute inset-0 rounded-full border border-cyan-500/20 animate-ping"
               style={{ animationDuration: "3s" }}
             />
-            <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg shadow-orange-500/40">
-              <Cpu className="w-8 h-8 text-white" />
+            <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg shadow-orange-500/40">
+              <Cpu className="w-6 h-6 text-white" />
             </div>
           </div>
 
-          {/* Orbital lines */}
+          {/* Orbital lines - Reduced size */}
           <div
-            className="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] border border-cyan-500/10 rounded-full animate-spin"
+            className="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 border border-cyan-500/10 rounded-full animate-spin"
             style={{ animationDuration: "60s" }}
           />
           <div
-            className="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] border border-cyan-500/10 rounded-full animate-spin"
+            className="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] border border-cyan-500/10 rounded-full animate-spin"
             style={{ animationDuration: "90s", animationDirection: "reverse" }}
           />
 
           {/* Services Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {services.map((service, index) => (
               <AnimatedCard key={service.title} index={index} className="group">
                 <div onMouseEnter={() => setHoveredIndex(index)} onMouseLeave={() => setHoveredIndex(null)}>

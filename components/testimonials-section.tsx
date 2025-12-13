@@ -75,7 +75,7 @@ export default function TestimonialsSection() {
   }
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden py-20">
+    <section ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden py-16 md:py-20 lg:py-24">
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0f2847] to-[#0a1628]" />
 
       <div className="absolute inset-0 opacity-10">

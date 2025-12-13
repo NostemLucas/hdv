@@ -7,30 +7,30 @@ const steps = [
   {
     number: "01",
     icon: FileSearch,
-    title: "Análisis Inicial",
-    description: "Evaluamos tus necesidades y definimos los objetivos del proyecto.",
-    details: ["Consultoría inicial", "Análisis de requerimientos", "Propuesta técnica"],
+    title: "Análisis y Planning",
+    description: "Levantamiento de requerimientos, análisis técnico y definición del alcance del proyecto.",
+    details: ["Discovery meeting", "Especificación técnica", "Estimación y timeline"],
   },
   {
     number: "02",
     icon: PenTool,
-    title: "Diseño de Solución",
-    description: "Creamos la arquitectura y diseño óptimo para tu sistema.",
-    details: ["Arquitectura de software", "Diseño UX/UI", "Prototipado"],
+    title: "Diseño y Arquitectura",
+    description: "Diseño de solución técnica, arquitectura de sistema y prototipos funcionales.",
+    details: ["System design", "Arquitectura de software", "UI/UX design"],
   },
   {
     number: "03",
     icon: Code2,
-    title: "Desarrollo y Testing",
-    description: "Construimos tu solución con las mejores prácticas y tecnologías.",
-    details: ["Desarrollo ágil", "Testing continuo", "Code review"],
+    title: "Desarrollo y QA",
+    description: "Implementación con metodología ágil, code reviews y testing automatizado.",
+    details: ["Sprints de desarrollo", "Testing continuo", "Code quality assurance"],
   },
   {
     number: "04",
     icon: Rocket,
-    title: "Lanzamiento",
-    description: "Desplegamos tu proyecto y brindamos soporte continuo.",
-    details: ["Deploy automatizado", "Monitoreo 24/7", "Soporte técnico"],
+    title: "Deploy y Soporte",
+    description: "Despliegue a producción con CI/CD, monitoreo y soporte técnico continuo.",
+    details: ["Deploy automatizado", "Monitoring 24/7", "Technical support"],
   },
 ]
 
@@ -71,7 +71,7 @@ export default function ProcessSection() {
     <section
       ref={sectionRef}
       id="proceso"
-      className="relative min-h-screen flex items-center overflow-hidden py-20 md:py-32"
+      className="relative min-h-screen flex items-center overflow-hidden py-16 md:py-20 lg:py-24"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0f2847] to-[#0a1628]" />
 
@@ -101,15 +101,15 @@ export default function ProcessSection() {
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-12 md:mb-16">
+        <div className="text-center mb-12 md:mb-14">
           <span className="inline-block text-cyan-400 text-xs md:text-sm font-semibold tracking-wider uppercase px-4 py-2 bg-cyan-500/10 rounded-full border border-cyan-500/20">
-            Ruta de Navegación
+            Metodología
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-6 text-white">
-            Nuestro <span className="text-orange-500">Proceso</span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-5 text-white">
+            Proceso de <span className="text-orange-500">Desarrollo</span>
           </h2>
-          <p className="text-gray-400 mt-4 max-w-2xl mx-auto text-sm md:text-base px-4">
-            Un viaje estructurado hacia el éxito de tu proyecto
+          <p className="text-gray-400 mt-3 max-w-2xl mx-auto text-sm md:text-base px-4">
+            Metodología estructurada basada en mejores prácticas de la industria
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export default function ProcessSection() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 lg:gap-7">
             {steps.map((step, index) => (
               <div
                 key={step.number}
