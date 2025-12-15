@@ -9,7 +9,20 @@ interface HeroRobotProps {
 export default function HeroRobot({ mousePosition }: HeroRobotProps) {
   const [blinkEye, setBlinkEye] = useState(false)
   const [energyLevel, setEnergyLevel] = useState(0)
+  const [mounted, setMounted] = useState(false)
   const robotRef = useRef<SVGSVGElement>(null)
+  const [particles] = useState(() =>
+    Array.from({ length: 8 }, (_, i) => ({
+      left: 30 + Math.random() * 40,
+      top: 20 + Math.random() * 60,
+      delay: i * 0.5,
+      duration: 3 + Math.random() * 2,
+    })),
+  )
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     const blinkInterval = setInterval(() => {
@@ -329,19 +342,20 @@ export default function HeroRobot({ mousePosition }: HeroRobotProps) {
       </svg>
 
       {/* Floating particles around robot */}
-      {[...Array(8)].map((_, i) => (
-        <div
-          key={i}
-          className="absolute w-2 h-2 rounded-full bg-cyan-400 animate-float"
-          style={{
-            left: `${30 + Math.random() * 40}%`,
-            top: `${20 + Math.random() * 60}%`,
-            animationDelay: `${i * 0.5}s`,
-            animationDuration: `${3 + Math.random() * 2}s`,
-            opacity: 0.6,
-          }}
-        />
-      ))}
+      {mounted &&
+        particles.map((particle, i) => (
+          <div
+            key={i}
+            className="absolute w-2 h-2 rounded-full bg-cyan-400 animate-float"
+            style={{
+              left: `${particle.left}%`,
+              top: `${particle.top}%`,
+              animationDelay: `${particle.delay}s`,
+              animationDuration: `${particle.duration}s`,
+              opacity: 0.6,
+            }}
+          />
+        ))}
     </div>
   )
 }

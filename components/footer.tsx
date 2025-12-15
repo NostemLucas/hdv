@@ -39,6 +39,19 @@ export default function Footer() {
   const [email, setEmail] = useState("")
   const [isSubscribed, setIsSubscribed] = useState(false)
   const [hoveredLink, setHoveredLink] = useState<string | null>(null)
+  const [mounted, setMounted] = useState(false)
+  const [particles] = useState(() =>
+    Array.from({ length: 20 }, () => ({
+      top: Math.random() * 100,
+      left: Math.random() * 100,
+      delay: Math.random() * 5,
+      duration: 3 + Math.random() * 4,
+    })),
+  )
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -78,18 +91,19 @@ export default function Footer() {
       </div>
 
       {/* Floating particles */}
-      {[...Array(20)].map((_, i) => (
-        <div
-          key={i}
-          className="absolute w-1 h-1 bg-cyan-500/30 rounded-full animate-pulse"
-          style={{
-            top: `${Math.random() * 100}%`,
-            left: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 5}s`,
-            animationDuration: `${3 + Math.random() * 4}s`,
-          }}
-        />
-      ))}
+      {mounted &&
+        particles.map((particle, i) => (
+          <div
+            key={i}
+            className="absolute w-1 h-1 bg-cyan-500/30 rounded-full animate-pulse"
+            style={{
+              top: `${particle.top}%`,
+              left: `${particle.left}%`,
+              animationDelay: `${particle.delay}s`,
+              animationDuration: `${particle.duration}s`,
+            }}
+          />
+        ))}
 
       <div className="container mx-auto px-4 py-16 relative z-10">
         {/* Newsletter Section */}
@@ -257,7 +271,7 @@ export default function Footer() {
             <span className="text-orange-500 animate-pulse inline-block hover:scale-125 transition-transform cursor-pointer">
               ♥
             </span>{" "}
-            en México
+            en Bolivia
           </p>
         </div>
       </div>

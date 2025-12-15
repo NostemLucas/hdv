@@ -71,7 +71,7 @@ export default function ProcessSection() {
     <section
       ref={sectionRef}
       id="proceso"
-      className="relative min-h-screen flex items-center overflow-hidden py-16 md:py-20 lg:py-24"
+      className="relative overflow-hidden py-20 md:py-28 lg:py-32"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0f2847] to-[#0a1628]" />
 
@@ -103,13 +103,13 @@ export default function ProcessSection() {
         {/* Section Header */}
         <div className="text-center mb-12 md:mb-14">
           <span className="inline-block text-cyan-400 text-xs md:text-sm font-semibold tracking-wider uppercase px-4 py-2 bg-cyan-500/10 rounded-full border border-cyan-500/20">
-            Metodología
+            Nuestra Metodología
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-5 text-white">
-            Proceso de <span className="text-orange-500">Desarrollo</span>
+            Proceso de <span className="text-orange-500">Trabajo</span>
           </h2>
           <p className="text-gray-400 mt-3 max-w-2xl mx-auto text-sm md:text-base px-4">
-            Metodología estructurada basada en mejores prácticas de la industria
+            Enfoque estructurado basado en estándares internacionales de la industria
           </p>
         </div>
 

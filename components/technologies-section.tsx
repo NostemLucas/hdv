@@ -15,16 +15,32 @@ const technologies = [
   { name: "Kubernetes", icon: "⎈", color: "#326CE5" },
   { name: "AWS", icon: "☁️", color: "#FF9900" },
   { name: "Supabase", icon: "⚡", color: "#3ECF8E" },
+  { name: "Vue.js", icon: "V", color: "#42B883" },
+  { name: "Angular", icon: "A", color: "#DD0031" },
+  { name: "Tailwind", icon: "🎨", color: "#06B6D4" },
+  { name: "MongoDB", icon: "🍃", color: "#47A248" },
+  { name: "MySQL", icon: "🐬", color: "#4479A1" },
+  { name: "NestJS", icon: "N", color: "#E0234E" },
+  { name: "FastAPI", icon: "⚡", color: "#009688" },
+  { name: "Django", icon: "D", color: "#092E20" },
+  { name: "Git", icon: "📦", color: "#F05032" },
+  { name: "GitHub", icon: "🐙", color: "#181717" },
+  { name: "GitLab", icon: "🦊", color: "#FC6D26" },
+  { name: "Azure", icon: "☁️", color: "#0078D4" },
+  { name: "GCP", icon: "☁️", color: "#4285F4" },
+  { name: "Terraform", icon: "T", color: "#7B42BC" },
+  { name: "Vercel", icon: "▲", color: "#000000" },
 ]
 
 const stats = [
-  { label: "Proyectos", value: "250+" },
-  { label: "Clientes", value: "180+" },
-  { label: "Años", value: "10+" },
-  { label: "Expertos", value: "45+" },
+  { label: "Proyectos", value: "50+" },
+  { label: "Clientes", value: "25+" },
+  { label: "Años", value: "3+" },
+  { label: "Tecnologías", value: "25+" },
 ]
 
 export default function TechnologiesSection() {
+  const [mounted, setMounted] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
   const [hoveredTech, setHoveredTech] = useState<number | null>(null)
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
@@ -34,11 +50,17 @@ export default function TechnologiesSection() {
   const techsPerSlide = 9
 
   useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!mounted) return
+
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % Math.ceil(technologies.length / techsPerSlide))
     }, 3000)
     return () => clearInterval(interval)
-  }, [techsPerSlide])
+  }, [techsPerSlide, mounted])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -75,7 +97,7 @@ export default function TechnologiesSection() {
     <section
       ref={sectionRef}
       id="tecnologias"
-      className="relative min-h-screen flex items-center overflow-hidden py-16 md:py-20 lg:py-24"
+      className="relative overflow-hidden py-20 md:py-28 lg:py-32"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0f2847] to-[#0a1628]">
         <div className="absolute inset-0 opacity-10">
@@ -104,23 +126,23 @@ export default function TechnologiesSection() {
         />
       </div>
 
-      <div className="container mx-auto px-6 md:px-8 lg:px-12 relative z-10 max-w-7xl">
-        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-center">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10 max-w-7xl">
+        <div className="grid lg:grid-cols-5 gap-6 md:gap-8 lg:gap-12 items-center">
           <div
-            className={`lg:col-span-2 space-y-5 transition-all duration-1000 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}
+            className={`lg:col-span-2 space-y-4 md:space-y-5 transition-all duration-1000 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}
           >
-            <div>
+            <div className="text-center lg:text-left">
               <span className="inline-flex items-center gap-2 text-cyan-400 text-xs font-semibold tracking-wider uppercase px-3 py-1.5 bg-cyan-500/10 rounded-full border border-cyan-500/30 mb-3">
                 <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse" />
                 Stack Tecnológico
               </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 leading-tight">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 leading-tight">
                 Tecnologías{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-cyan-500 to-cyan-600">
                   Modernas
                 </span>
               </h2>
-              <p className="text-gray-400 text-sm md:text-base max-w-md">
+              <p className="text-gray-400 text-xs sm:text-sm md:text-base max-w-md mx-auto lg:mx-0">
                 Frameworks y herramientas profesionales para desarrollo full-stack de alto nivel
               </p>
             </div>

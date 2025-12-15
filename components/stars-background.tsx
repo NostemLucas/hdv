@@ -20,30 +20,33 @@ interface ShootingStar {
 }
 
 export default function StarsBackground() {
+  const [mounted, setMounted] = useState(false)
   const [stars, setStars] = useState<Star[]>([])
   const [shootingStars, setShootingStars] = useState<ShootingStar[]>([])
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // Generate static stars
-    const generatedStars: Star[] = Array.from({ length: 150 }, (_, i) => ({
+    setMounted(true)
+
+    // Generate static stars - más visibles y variadas
+    const generatedStars: Star[] = Array.from({ length: 200 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
-      size: Math.random() * 2 + 1,
-      opacity: Math.random() * 0.7 + 0.3,
-      duration: Math.random() * 3 + 2,
+      size: Math.random() * 2.5 + 0.8,
+      opacity: Math.random() * 0.8 + 0.4,
+      duration: Math.random() * 4 + 3,
       delay: Math.random() * 5,
     }))
     setStars(generatedStars)
 
-    // Generate shooting stars
-    const generatedShootingStars: ShootingStar[] = Array.from({ length: 5 }, (_, i) => ({
+    // Generate shooting stars - Más sutiles
+    const generatedShootingStars: ShootingStar[] = Array.from({ length: 3 }, (_, i) => ({
       id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 50,
-      delay: Math.random() * 15 + i * 5,
+      x: Math.random() * 80,
+      y: Math.random() * 40,
+      delay: Math.random() * 20 + i * 8,
     }))
     setShootingStars(generatedShootingStars)
   }, [])
@@ -62,14 +65,40 @@ export default function StarsBackground() {
     return () => window.removeEventListener("mousemove", handleMouseMove)
   }, [])
 
+  if (!mounted) {
+    return <div ref={containerRef} className="absolute inset-0 overflow-hidden" />
+  }
+
   return (
     <div ref={containerRef} className="absolute inset-0 overflow-hidden">
-      {/* Parallax star layers */}
+      {/* Parallax star layers - Más visibles y profesionales */}
       <div
         className="absolute inset-0 transition-transform duration-300 ease-out"
-        style={{ transform: `translate(${mousePosition.x * 0.5}px, ${mousePosition.y * 0.5}px)` }}
+        style={{ transform: `translate(${mousePosition.x * 0.3}px, ${mousePosition.y * 0.3}px)` }}
       >
-        {stars.slice(0, 50).map((star) => (
+        {stars.slice(0, 70).map((star) => (
+          <div
+            key={star.id}
+            className="absolute rounded-full bg-white/90 animate-pulse"
+            style={{
+              top: `${star.y}%`,
+              left: `${star.x}%`,
+              width: `${star.size}px`,
+              height: `${star.size}px`,
+              opacity: star.opacity * 0.6,
+              animationDuration: `${star.duration}s`,
+              animationDelay: `${star.delay}s`,
+              boxShadow: "0 0 2px rgba(255, 255, 255, 0.8)",
+            }}
+          />
+        ))}
+      </div>
+
+      <div
+        className="absolute inset-0 transition-transform duration-300 ease-out"
+        style={{ transform: `translate(${mousePosition.x * 0.6}px, ${mousePosition.y * 0.6}px)` }}
+      >
+        {stars.slice(70, 140).map((star) => (
           <div
             key={star.id}
             className="absolute rounded-full bg-white animate-pulse"
@@ -78,53 +107,36 @@ export default function StarsBackground() {
               left: `${star.x}%`,
               width: `${star.size}px`,
               height: `${star.size}px`,
-              opacity: star.opacity * 0.5,
+              opacity: star.opacity * 0.75,
               animationDuration: `${star.duration}s`,
               animationDelay: `${star.delay}s`,
+              boxShadow: "0 0 3px rgba(255, 255, 255, 0.9)",
             }}
           />
         ))}
       </div>
 
       <div
-        className="absolute inset-0 transition-transform duration-300 ease-out"
+        className="absolute inset-0 transition-transform duration-200 ease-out"
         style={{ transform: `translate(${mousePosition.x}px, ${mousePosition.y}px)` }}
       >
-        {stars.slice(50, 100).map((star) => (
-          <div
-            key={star.id}
-            className="absolute rounded-full bg-white animate-pulse"
-            style={{
-              top: `${star.y}%`,
-              left: `${star.x}%`,
-              width: `${star.size}px`,
-              height: `${star.size}px`,
-              opacity: star.opacity * 0.7,
-              animationDuration: `${star.duration}s`,
-              animationDelay: `${star.delay}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      <div
-        className="absolute inset-0 transition-transform duration-300 ease-out"
-        style={{ transform: `translate(${mousePosition.x * 1.5}px, ${mousePosition.y * 1.5}px)` }}
-      >
-        {stars.slice(100).map((star) => (
+        {stars.slice(140).map((star) => (
           <div
             key={star.id}
             className="absolute rounded-full animate-pulse"
             style={{
               top: `${star.y}%`,
               left: `${star.x}%`,
-              width: `${star.size + 1}px`,
-              height: `${star.size + 1}px`,
+              width: `${star.size + 0.5}px`,
+              height: `${star.size + 0.5}px`,
               opacity: star.opacity,
               animationDuration: `${star.duration}s`,
               animationDelay: `${star.delay}s`,
-              background: star.id % 3 === 0 ? "#22d3ee" : "#ffffff",
-              boxShadow: star.id % 3 === 0 ? "0 0 10px rgba(34, 211, 238, 0.5)" : "none",
+              background: star.id % 4 === 0 ? "#22d3ee" : "#ffffff",
+              boxShadow:
+                star.id % 4 === 0
+                  ? "0 0 8px rgba(34, 211, 238, 0.8), 0 0 4px rgba(34, 211, 238, 0.6)"
+                  : "0 0 4px rgba(255, 255, 255, 1)",
             }}
           />
         ))}
@@ -147,14 +159,14 @@ export default function StarsBackground() {
         </div>
       ))}
 
-      {/* Nebula effect */}
+      {/* Nebula effect - Más sutil */}
       <div
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl animate-pulse"
-        style={{ animationDuration: "8s" }}
+        className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-cyan-500/[0.03] rounded-full blur-3xl animate-pulse"
+        style={{ animationDuration: "12s" }}
       />
       <div
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl animate-pulse"
-        style={{ animationDuration: "10s" }}
+        className="absolute bottom-1/3 right-1/4 w-[450px] h-[450px] bg-orange-500/[0.02] rounded-full blur-3xl animate-pulse"
+        style={{ animationDuration: "15s" }}
       />
     </div>
   )

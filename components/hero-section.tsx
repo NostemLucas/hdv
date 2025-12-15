@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Sparkles, ChevronDown } from "lucide-react"
+import { ArrowRight, ChevronDown } from "lucide-react"
 import StarsBackground from "@/components/stars-background"
 import HeroRobot from "@/components/hero-robot"
 
@@ -15,11 +15,13 @@ export default function HeroSection() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const sectionRef = useRef<HTMLElement>(null)
 
-  const texts = [
-    "Desarrollo de Software Empresarial",
-    "Aplicaciones Web Escalables",
-    "Arquitectura de Software Moderna",
-    "Soluciones Cloud Native",
+  const changingWords = [
+    "soluciones cloud",
+    "desarrollo web",
+    "APIs escalables",
+    "arquitectura tech",
+    "sistemas enterprise",
+    "DevOps avanzado",
   ]
 
   useEffect(() => {
@@ -27,32 +29,32 @@ export default function HeroSection() {
   }, [])
 
   useEffect(() => {
-    const currentText = texts[currentTextIndex]
-    const typingSpeed = isDeleting ? 30 : 80
-    const pauseTime = isDeleting ? 500 : 2000
+    const currentWord = changingWords[currentTextIndex]
+    const typingSpeed = isDeleting ? 20 : 35
+    const pauseTime = isDeleting ? 200 : 1200
 
     const timer = setTimeout(
       () => {
-        if (!isDeleting && typedText === currentText) {
+        if (!isDeleting && typedText === currentWord) {
           setTimeout(() => setIsDeleting(true), pauseTime)
         } else if (isDeleting && typedText === "") {
           setIsDeleting(false)
-          setCurrentTextIndex((prev) => (prev + 1) % texts.length)
+          setCurrentTextIndex((prev) => (prev + 1) % changingWords.length)
         } else {
           setTypedText((prev) => {
             if (isDeleting) {
-              return currentText.substring(0, prev.length - 1)
+              return currentWord.substring(0, prev.length - 1)
             } else {
-              return currentText.substring(0, prev.length + 1)
+              return currentWord.substring(0, prev.length + 1)
             }
           })
         }
       },
-      isDeleting || typedText === currentText ? pauseTime : typingSpeed,
+      isDeleting || typedText === currentWord ? pauseTime : typingSpeed,
     )
 
     return () => clearTimeout(timer)
-  }, [typedText, isDeleting, currentTextIndex, texts])
+  }, [typedText, isDeleting, currentTextIndex, changingWords])
 
   useEffect(() => {
     const duration = 2000
@@ -73,9 +75,9 @@ export default function HeroSection() {
     }
 
     const timeout = setTimeout(() => {
-      animateCounter(150, "projects")
-      animateCounter(50, "clients")
-      animateCounter(99, "satisfaction")
+      animateCounter(50, "projects")
+      animateCounter(25, "clients")
+      animateCounter(98, "satisfaction")
     }, 500)
 
     return () => clearTimeout(timeout)
@@ -105,115 +107,91 @@ export default function HeroSection() {
     >
       <StarsBackground />
 
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a1628]/50 to-[#0a1628]" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0a1628]/80 via-transparent to-[#0a1628]/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a1628]/60 to-[#0a1628]" />
 
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-px h-full bg-gradient-to-b from-cyan-500/0 via-cyan-500/30 to-cyan-500/0 animate-light-beam" />
-        <div
-          className="absolute top-0 right-1/3 w-px h-full bg-gradient-to-b from-orange-500/0 via-orange-500/20 to-orange-500/0 animate-light-beam"
-          style={{ animationDelay: "1.5s" }}
-        />
-        <div
-          className="absolute top-0 left-2/3 w-px h-full bg-gradient-to-b from-cyan-500/0 via-cyan-500/20 to-cyan-500/0 animate-light-beam"
-          style={{ animationDelay: "3s" }}
-        />
-      </div>
+      {/* Subtle gradient orbs - Minimalist */}
+      <div className="absolute top-1/4 -left-32 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-1/4 -right-32 w-[500px] h-[500px] bg-orange-500/10 rounded-full blur-3xl" />
 
-      {/* Animated Grid Pattern */}
-      <div className="absolute inset-0 opacity-20">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-            linear-gradient(rgba(34, 211, 238, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(34, 211, 238, 0.1) 1px, transparent 1px)
-          `,
-            backgroundSize: "50px 50px",
-          }}
-        />
-      </div>
-
-      <div className="absolute top-1/4 left-10 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-glow" />
-      <div
-        className="absolute bottom-1/4 right-10 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl animate-pulse-glow"
-        style={{ animationDelay: "2s" }}
-      />
-
-      <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center max-w-7xl mx-auto">
-          {/* Content */}
-          <div
-            className={`space-y-4 md:space-y-6 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-          >
-            {/* Status Badge */}
-            <div className="inline-flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-full text-cyan-400 text-xs md:text-sm group hover:bg-cyan-500/20 transition-all cursor-pointer backdrop-blur-sm">
-              <span className="relative w-2 h-2">
-                <span className="absolute inset-0 bg-cyan-400 rounded-full animate-ping" />
-                <span className="relative block w-2 h-2 bg-cyan-400 rounded-full" />
-              </span>
-              <Sparkles className="w-3 h-3 md:w-4 md:h-4 animate-pulse" />
-              <span className="hidden sm:inline">Disponibles para Nuevos Proyectos</span>
-              <span className="sm:hidden">Disponibles</span>
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.2] sm:leading-[1.2] md:leading-[1.2]">
-              <span className="block relative min-h-24 sm:min-h-28 md:min-h-32 lg:min-h-36 xl:min-h-40">
-                <span className="absolute top-0 left-0 w-full">
-                  {typedText.split(" ").map((word, i) => (
-                    <span
-                      key={i}
-                      className={`inline-block mr-2 md:mr-3 ${word === "Desarrollo" || word === "Aplicaciones" || word === "Arquitectura" || word === "Soluciones" ? "bg-linear-to-r from-orange-400 via-orange-500 to-orange-600 bg-clip-text text-transparent animate-gradient-text" : "text-white"}`}
-                    >
-                      {word}
-                    </span>
-                  ))}
-                  <span className="inline-block w-0.5 md:w-1 h-8 sm:h-10 md:h-12 lg:h-14 bg-orange-500 ml-1 animate-blink align-middle" />
-                </span>
-              </span>
-            </h1>
-
-            <p className="text-gray-400 text-sm sm:text-base md:text-lg max-w-xl leading-relaxed">
-              Desarrollo de software empresarial con tecnologías modernas. Transformamos tus ideas en aplicaciones
-              escalables, seguras y de alto rendimiento.
-            </p>
-
-            {/* Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 md:gap-4 pt-2">
-              <Button className="magnetic-button bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold px-6 md:px-8 py-5 md:py-6 text-sm md:text-base shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:scale-105 transition-all duration-300 group animate-glow-pulse w-full sm:w-auto">
-                Iniciar Proyecto
-                <ArrowRight className="ml-2 w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-2 transition-transform" />
-              </Button>
-              <Button
-                variant="outline"
-                className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 hover:border-cyan-400 px-6 md:px-8 py-5 md:py-6 text-sm md:text-base bg-transparent hover:scale-105 transition-all duration-300 relative overflow-hidden group w-full sm:w-auto"
-              >
-                <span className="relative z-10">Nuestros Servicios</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-500/10 to-cyan-500/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-              </Button>
-            </div>
-
-            <div className="flex flex-wrap gap-6 md:gap-8 lg:gap-10 pt-4 justify-center sm:justify-start">
-              {[
-                { value: counters.projects, suffix: "+", label: "Proyectos" },
-                { value: counters.clients, suffix: "+", label: "Clientes" },
-                { value: counters.satisfaction, suffix: "%", label: "Satisfacción" },
-              ].map((stat) => (
-                <div key={stat.label} className="text-center group cursor-pointer">
-                  <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-orange-500 group-hover:scale-110 transition-transform">
-                    {stat.value}
-                    {stat.suffix}
-                  </div>
-                  <div className="text-gray-500 text-xs md:text-sm group-hover:text-cyan-400 transition-colors">
-                    {stat.label}
-                  </div>
+      <div className="container mx-auto px-6 sm:px-8 md:px-12 lg:px-16 relative z-10">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Content */}
+            <div
+              className={`max-w-4xl mx-auto lg:mx-0 text-center lg:text-left space-y-8 md:space-y-10 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+            >
+              {/* Subtitle Badge */}
+              <div className="flex justify-center lg:justify-start">
+                <div className="inline-flex items-center gap-2 px-4 py-2 border border-cyan-500/20 rounded-md text-cyan-400 text-sm font-light tracking-wide">
+                  <span className="relative w-1.5 h-1.5">
+                    <span className="absolute inset-0 bg-cyan-400 rounded-full animate-ping opacity-75" />
+                    <span className="relative block w-1.5 h-1.5 bg-cyan-400 rounded-full" />
+                  </span>
+                  <span className="uppercase text-xs">Consultoría y Desarrollo de Software</span>
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
 
-          <div className="relative h-[300px] sm:h-[350px] md:h-[450px] lg:h-[550px] flex items-center justify-center">
-            <HeroRobot mousePosition={mousePosition} />
+              {/* Main Title */}
+              <div className="space-y-4">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white leading-tight">
+                  Expertos en{" "}
+                  <span className="inline-block bg-linear-to-r from-orange-400 via-orange-500 to-orange-600 bg-clip-text text-transparent min-h-[3.5rem] sm:min-h-[4rem] md:min-h-[4.5rem] lg:min-h-[4rem] xl:min-h-[4.5rem] align-top">
+                    {typedText}
+                    <span className="inline-block w-1 h-12 sm:h-14 md:h-16 lg:h-14 xl:h-16 bg-orange-500 ml-2 animate-blink align-middle" />
+                  </span>
+                </h1>
+              </div>
+
+              {/* Description */}
+              <p className="text-gray-400 text-lg sm:text-xl md:text-2xl lg:text-xl max-w-3xl mx-auto lg:mx-0 leading-relaxed font-light">
+                Consultoría especializada en desarrollo de software empresarial.
+                <br className="hidden sm:block" />
+                Soluciones escalables, seguras y de alto rendimiento.
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                <Button className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-medium px-8 py-6 text-base shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 transition-all duration-300 group">
+                  Solicitar Consultoría
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/5 hover:border-cyan-400/50 px-8 py-6 text-base bg-transparent transition-all duration-300 font-medium"
+                >
+                  Nuestros Servicios
+                </Button>
+              </div>
+
+              {/* Stats Row */}
+              <div className="pt-8 md:pt-12">
+                <div className="grid grid-cols-3 gap-8 md:gap-12 max-w-2xl mx-auto lg:mx-0">
+                  {[
+                    { value: counters.projects, suffix: "+", label: "Soluciones implementadas" },
+                    { value: counters.clients, suffix: "+", label: "Empresas asesoradas" },
+                    { value: counters.satisfaction, suffix: "%", label: "Índice de éxito" },
+                  ].map((stat) => (
+                    <div key={stat.label} className="group">
+                      <div className="text-4xl md:text-5xl lg:text-4xl font-bold text-white mb-2 group-hover:text-orange-500 transition-colors">
+                        {stat.value}
+                        {stat.suffix}
+                      </div>
+                      <div className="text-gray-500 text-xs md:text-sm font-light uppercase tracking-wider">
+                        {stat.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Robot - Desktop Only */}
+            <div className="hidden lg:flex relative h-[550px] items-center justify-center">
+              <HeroRobot mousePosition={mousePosition} />
+              {/* Enhanced glow for desktop */}
+              <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/10 via-cyan-500/5 to-transparent rounded-full blur-3xl animate-pulse pointer-events-none" style={{ animationDuration: "4s" }} />
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-1/4 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+            </div>
           </div>
         </div>
       </div>

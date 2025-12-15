@@ -66,7 +66,7 @@ export default function AboutSection() {
     <section
       ref={sectionRef}
       id="nosotros"
-      className="relative min-h-screen flex items-center overflow-hidden py-16 md:py-20 lg:py-24"
+      className="relative overflow-hidden py-20 md:py-28 lg:py-32"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0f2847] to-[#0a1628]" />
 
@@ -95,7 +95,7 @@ export default function AboutSection() {
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
-        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-center max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-5 gap-6 md:gap-8 lg:gap-12 items-center max-w-7xl mx-auto">
           <div
             className={`lg:col-span-2 relative transition-all duration-1000 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}
           >
@@ -190,7 +190,7 @@ export default function AboutSection() {
                   Nuestro Equipo
                 </h4>
                 <p className="text-gray-400 text-[10px] md:text-xs leading-relaxed group-hover/info:text-gray-300 transition-colors">
-                  Desarrolladores senior con más de 10 años de experiencia en proyectos enterprise.
+                  Desarrolladores especializados con experiencia en proyectos enterprise en Bolivia y Latinoamérica.
                 </p>
               </div>
             </div>
@@ -199,8 +199,8 @@ export default function AboutSection() {
               className={`absolute -bottom-3 -right-3 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl px-3 md:px-4 py-1.5 md:py-2 shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-500 cursor-pointer hover:scale-105 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
               style={{ transitionDelay: "800ms" }}
             >
-              <span className="text-white font-bold text-sm md:text-base">+10 Años</span>
-              <span className="text-white/80 text-[10px] md:text-xs block">Experiencia</span>
+              <span className="text-white font-bold text-sm md:text-base">Bolivia</span>
+              <span className="text-white/80 text-[10px] md:text-xs block">Desde 2020</span>
             </div>
           </div>
 
@@ -208,23 +208,23 @@ export default function AboutSection() {
             className={`lg:col-span-3 space-y-5 md:space-y-6 transition-all duration-1000 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}`}
             style={{ transitionDelay: "200ms" }}
           >
-            <div>
+            <div className="text-center lg:text-left">
               <span className="inline-block text-cyan-400 text-xs md:text-sm font-semibold tracking-wider uppercase px-4 py-2 bg-cyan-500/10 rounded-full border border-cyan-500/20">
-                Nosotros
+                Nuestra Firma
               </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-6 text-white">
-                Quiénes <span className="text-orange-500">Somos</span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mt-4 md:mt-6 text-white">
+                Excelencia <span className="text-orange-500">Técnica</span>
               </h2>
             </div>
 
-            <p className="text-gray-400 leading-relaxed text-sm md:text-base">
-              Somos un equipo de ingenieros de software especializados en el desarrollo de aplicaciones empresariales.
-              Trabajamos con las tecnologías más demandadas del mercado y aplicamos las mejores prácticas de la industria.
+            <p className="text-gray-400 leading-relaxed text-xs sm:text-sm md:text-base text-center lg:text-left">
+              Somos una firma de consultoría tecnológica con sede en Bolivia, especializada en el desarrollo de soluciones empresariales de alto impacto.
+              Trabajamos con las tecnologías más demandadas del mercado global y aplicamos estándares internacionales de calidad.
             </p>
 
-            <p className="text-gray-400 leading-relaxed text-sm md:text-base">
-              Nuestra experiencia abarca desde startups hasta grandes corporaciones, ayudando a construir sistemas
-              escalables, mantenibles y de alto rendimiento.
+            <p className="text-gray-400 leading-relaxed text-xs sm:text-sm md:text-base text-center lg:text-left">
+              Nuestra experiencia abarca desde startups innovadoras hasta corporaciones establecidas en Latinoamérica. Le ayudamos a construir sistemas
+              escalables, mantenibles y de alto rendimiento que impulsen el crecimiento de su organización.
             </p>
 
             <div className="grid grid-cols-2 gap-2.5 md:gap-3 pt-2">
@@ -262,10 +262,10 @@ export default function AboutSection() {
                   <div className="w-10 h-10 bg-cyan-500/10 rounded-lg flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
                     <Target className="w-5 h-5 text-cyan-400" />
                   </div>
-                  <h3 className="text-base md:text-lg font-bold text-white">Enfoque</h3>
+                  <h3 className="text-base md:text-lg font-bold text-white">Metodología</h3>
                 </div>
                 <p className="text-gray-400 leading-relaxed text-xs md:text-sm">
-                  Código limpio, arquitecturas escalables y metodologías ágiles para entregar software de calidad en tiempo.
+                  Aplicamos código limpio, arquitecturas enterprise y metodologías ágiles para garantizar soluciones de calidad superior.
                 </p>
               </div>
 
@@ -277,7 +277,7 @@ export default function AboutSection() {
                   <h3 className="text-base md:text-lg font-bold text-white">Compromiso</h3>
                 </div>
                 <p className="text-gray-400 leading-relaxed text-xs md:text-sm">
-                  Entrega de valor continuo, comunicación transparente y colaboración estrecha con nuestros clientes.
+                  Generamos valor continuo mediante comunicación transparente y colaboración estratégica con nuestros clientes.
                 </p>
               </div>
             </div>

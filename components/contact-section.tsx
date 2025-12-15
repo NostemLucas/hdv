@@ -73,7 +73,7 @@ export default function ContactSection() {
   }
 
   return (
-    <section ref={sectionRef} id="contacto" className="relative min-h-screen flex items-center overflow-hidden py-16 md:py-20 lg:py-24">
+    <section ref={sectionRef} id="contacto" className="relative overflow-hidden py-20 md:py-28 lg:py-32">
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0f2847] to-[#0a1628]" />
 
       <div className="absolute inset-0 opacity-10">
@@ -104,13 +104,13 @@ export default function ContactSection() {
           >
             <div>
               <span className="inline-block text-cyan-400 text-sm font-semibold tracking-wider uppercase px-4 py-2 bg-cyan-500/10 rounded-full border border-cyan-500/20">
-                Contacto
+                Contacto Comercial
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-6 text-white">
-                Hablemos de tu <span className="text-orange-500">Proyecto</span>
+                Conversemos sobre su <span className="text-orange-500">Proyecto</span>
               </h2>
               <p className="text-gray-400 mt-4 text-sm md:text-base">
-                ¿Tienes un proyecto en mente? Contáctanos para una consultoría inicial sin compromiso.
+                ¿Tiene un proyecto en mente? Contáctenos para una consultoría inicial sin compromiso.
               </p>
             </div>
 
@@ -119,7 +119,7 @@ export default function ContactSection() {
               {[
                 { icon: MapPin, label: "Ubicación", value: "Ciudad de México, México" },
                 { icon: Mail, label: "Email", value: "contacto@hardevlabs.com" },
-                { icon: Phone, label: "Teléfono", value: "+52 55 1234 5678" },
+                { icon: Phone, label: "Teléfono", value: "+591 78913560" },
               ].map((item, index) => (
                 <div
                   key={item.label}

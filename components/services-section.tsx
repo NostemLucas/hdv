@@ -7,33 +7,33 @@ import AnimatedCard from "@/components/animated-card"
 const services = [
   {
     icon: Code,
-    title: "Desarrollo de Software",
-    description: "Aplicaciones web y móviles a medida utilizando arquitecturas modernas, clean code y metodologías ágiles.",
+    title: "Desarrollo de Soluciones Empresariales",
+    description: "Le asistimos en la construcción de aplicaciones web y móviles a medida, aplicando arquitecturas modernas y metodologías ágiles probadas.",
   },
   {
     icon: Shield,
-    title: "Seguridad y Calidad",
-    description: "Implementación de mejores prácticas, code review, testing automatizado y auditorías de seguridad.",
+    title: "Aseguramiento de Calidad",
+    description: "Implementamos estándares de calidad mediante revisiones de código, testing automatizado y auditorías de seguridad exhaustivas.",
   },
   {
     icon: Cog,
-    title: "Mantenimiento y Soporte",
-    description: "Soporte técnico continuo, actualizaciones de seguridad y optimización del rendimiento de aplicaciones.",
+    title: "Soporte y Mantenimiento Continuo",
+    description: "Brindamos acompañamiento técnico permanente, actualizaciones de seguridad y optimización continua del rendimiento de sus sistemas.",
   },
   {
     icon: Database,
-    title: "Arquitectura de Datos",
-    description: "Diseño e implementación de bases de datos escalables, optimización de queries y migración de datos.",
+    title: "Arquitectura y Gestión de Datos",
+    description: "Diseñamos e implementamos arquitecturas de datos escalables, optimizamos consultas y gestionamos migraciones de información crítica.",
   },
   {
     icon: Cpu,
-    title: "DevOps y CI/CD",
-    description: "Automatización de despliegues, integración continua, monitoreo y gestión de infraestructura como código.",
+    title: "DevOps y Automatización",
+    description: "Establecemos pipelines de CI/CD, automatizamos despliegues y gestionamos infraestructura como código para mayor eficiencia.",
   },
   {
     icon: Cloud,
-    title: "Infraestructura Cloud",
-    description: "Arquitectura y migración a cloud (AWS, Azure, GCP), contenedorización y orquestación con Kubernetes.",
+    title: "Consultoría en Cloud",
+    description: "Le guiamos en la migración y arquitectura cloud (AWS, Azure, GCP), implementando contenedorización y orquestación enterprise.",
   },
 ]
 
@@ -41,7 +41,7 @@ export default function ServicesSection() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
   return (
-    <section id="servicios" className="relative min-h-screen flex items-center overflow-hidden py-16 md:py-20 lg:py-24">
+    <section id="servicios" className="relative overflow-hidden py-20 md:py-28 lg:py-32">
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0f2847] to-[#0a1628]" />
 
       <div className="absolute inset-0 opacity-10">
@@ -60,17 +60,17 @@ export default function ServicesSection() {
         style={{ animationDelay: "2s" }}
       />
 
-      <div className="container mx-auto px-6 md:px-8 lg:px-12 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-12 md:mb-14">
+        <div className="text-center mb-10 md:mb-12 lg:mb-14">
           <span className="inline-block text-cyan-400 text-xs md:text-sm font-semibold tracking-wider uppercase px-4 py-2 bg-cyan-500/10 rounded-full border border-cyan-500/20">
-            Servicios
+            Nuestros Servicios
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-5 text-white">
-            Soluciones <span className="text-orange-500">Tecnológicas</span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mt-4 md:mt-5 text-white px-4">
+            Soluciones <span className="text-orange-500">Integrales</span>
           </h2>
-          <p className="text-gray-400 mt-3 max-w-2xl mx-auto text-sm md:text-base">
-            Servicios de desarrollo y consultoría especializados en tecnologías modernas
+          <p className="text-gray-400 mt-3 max-w-2xl mx-auto text-xs sm:text-sm md:text-base px-4">
+            Acompañamos a su organización en cada etapa del ciclo de vida del desarrollo de software
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export default function ServicesSection() {
           />
 
           {/* Services Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-6">
             {services.map((service, index) => (
               <AnimatedCard key={service.title} index={index} className="group">
                 <div onMouseEnter={() => setHoveredIndex(index)} onMouseLeave={() => setHoveredIndex(null)}>
