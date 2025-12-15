@@ -11,9 +11,9 @@ const features = [
 ]
 
 const teamMembers = [
-  { name: "CEO", role: "Capitán" },
+  { name: "CEO", role: "Senior Dev" },
   { name: "CTO", role: "Ingeniero Jefe" },
-  { name: "Lead Dev", role: "Piloto" },
+  { name: "Lead Dev", role: "Desarrollador" },
 ]
 
 export default function AboutSection() {

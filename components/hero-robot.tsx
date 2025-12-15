@@ -6,6 +6,13 @@ interface HeroRobotProps {
   mousePosition: { x: number; y: number }
 }
 
+// Pre-calculate line coordinates to avoid hydration issues
+const DATA_STREAM_LINES = [0, 60, 120, 180, 240, 300].map((angle) => ({
+  angle,
+  x2: Number((250 + Math.cos((angle * Math.PI) / 180) * 200).toFixed(2)),
+  y2: Number((250 + Math.sin((angle * Math.PI) / 180) * 200).toFixed(2)),
+}))
+
 export default function HeroRobot({ mousePosition }: HeroRobotProps) {
   const [blinkEye, setBlinkEye] = useState(false)
   const [energyLevel, setEnergyLevel] = useState(0)
@@ -78,13 +85,13 @@ export default function HeroRobot({ mousePosition }: HeroRobotProps) {
             <stop offset="100%" stopColor="rgba(34, 211, 238, 0)" />
           </linearGradient>
         </defs>
-        {[0, 60, 120, 180, 240, 300].map((angle, i) => (
+        {DATA_STREAM_LINES.map((line, i) => (
           <line
-            key={angle}
+            key={line.angle}
             x1="250"
             y1="250"
-            x2={250 + Math.cos((angle * Math.PI) / 180) * 200}
-            y2={250 + Math.sin((angle * Math.PI) / 180) * 200}
+            x2={line.x2}
+            y2={line.y2}
             stroke="url(#dataGradient)"
             strokeWidth="1"
             className="animate-data-flow"
