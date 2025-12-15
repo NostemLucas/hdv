@@ -117,7 +117,7 @@ export default function ContactSection() {
             {/* Contact Details */}
             <div className="space-y-4">
               {[
-                { icon: MapPin, label: "Ubicación", value: "Ciudad de México, México" },
+                { icon: MapPin, label: "Ubicación", value: "La Paz, Bolivia" },
                 { icon: Mail, label: "Email", value: "contacto@hardevlabs.com" },
                 { icon: Phone, label: "Teléfono", value: "+591 78913560" },
               ].map((item, index) => (
